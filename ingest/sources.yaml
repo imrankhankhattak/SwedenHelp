@@ -1,0 +1,43 @@
+# Strict allowlist: only these hosts are ever crawled or cited.
+# path_include: only URLs whose path starts with one of these prefixes are kept (empty = all).
+# path_exclude: prefixes dropped even if included.
+sources:
+  - domain: www.migrationsverket.se
+    sitemaps: [https://www.migrationsverket.se/sitemap.xml]
+    path_include: [/en/]
+    path_exclude: [/en/lankade-moduler-engelska]
+  - domain: www.skatteverket.se
+    sitemaps: []              # no sitemap published: crawl by following links from seeds
+    seeds: [https://www.skatteverket.se/servicelankar/otherlanguages/englishengelska.4.12815e4f14a62bc048f4edc.html]
+    path_include: [/servicelankar/otherlanguages/englishengelska]
+    path_exclude: [/servicelankar/otherlanguages/englishengelska/news]
+  - domain: studyinsweden.se
+    sitemaps: [https://studyinsweden.se/sitemap.xml]
+    path_include: []
+    path_exclude: [/blogs/, /news/, /events/, /tag/, /category/, /author/]
+  - domain: si.se
+    sitemaps: [https://si.se/sitemap.xml]
+    path_include: [/en/apply/]          # scholarships; the rest of si.se/en is projects/news
+  - domain: www.universityadmissions.se
+    sitemaps: [https://www.universityadmissions.se/sitemap.xml]
+    path_include: [/en/]
+  - domain: arbetsformedlingen.se
+    sitemaps: [https://arbetsformedlingen.se/sitemap.xml]
+    path_include: [/other-languages/english-engelska]
+  - domain: www.forsakringskassan.se
+    sitemaps: [https://www.forsakringskassan.se/sitemap.xml]
+    path_include: [/english/]
+  - domain: polisen.se
+    sitemaps: [https://polisen.se/sitemap.xml]
+    path_include:
+      - /en/services-and-permits/passport-and-national-id-card
+      - /en/services-and-permits/id-cards-for-non-citizens
+      - /en/services-and-permits/sverigeid
+      - /en/services-and-permits/police-record-extracts
+      - /en/laws-and-regulations/travel-to-and-stay-in-sweden
+
+crawl:
+  user_agent: "SwedenHelpBot/0.1 (non-commercial public-info chatbot)"
+  delay_seconds: 1.0        # politeness delay per request
+  timeout_seconds: 20
+  max_pages_per_domain: 1000
