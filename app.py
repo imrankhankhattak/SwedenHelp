@@ -1,5 +1,7 @@
-"""SwedenHelp Gradio app (Hugging Face Spaces entrypoint)."""
+"""SwedenHelp Gradio app (Render entrypoint)."""
 from __future__ import annotations
+
+import os
 
 import gradio as gr
 
@@ -8,7 +10,7 @@ from rag.retrieve import search
 
 DESCRIPTION = (
     "Ask about residence permits, studying, work, taxes, personal numbers, benefits or ID cards in Sweden. "
-    "Answers come only from official Swedish government websites, with links and dates. "
+    "Answers come only from official Swedish government websites, with links and dates. Works best with questions in English. "
     "**Not legal advice. Always confirm with the authority before acting.**"
 )
 EXAMPLES = [
@@ -64,4 +66,4 @@ demo = gr.ChatInterface(
 )
 
 if __name__ == "__main__":
-    demo.launch()
+    demo.launch(server_name="0.0.0.0", server_port=int(os.environ.get("PORT", 7860)))

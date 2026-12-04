@@ -7,13 +7,13 @@ from dataclasses import dataclass
 from functools import lru_cache
 
 from ingest.config import SITE_NAMES
-from ingest.embed import embed
+from .models import embed_query, rerank, use_cf
 
-RERANKER = "BAAI/bge-reranker-v2-m3"
 CANDIDATES = 20   # from hybrid_search
 TOP_K = 6         # passed to the LLM
 MAX_PER_URL = 3   # keep sources diverse
 MIN_SCORE = 0.02  # reranker sigmoid score; below this a chunk is treated as irrelevant
+MIN_SCORE_CF = 0.005  # Cloudflare bge-reranker-base: off-topic queries max ~0.003, weakest real query ~0.006
 
 STOPWORDS = set("""
 a an and are as at be but by can could do does for from have how i if in into is it its me my
@@ -42,12 +42,6 @@ def _sb():
     return DB().sb
 
 
-@lru_cache(maxsize=1)
-def _reranker():
-    from sentence_transformers import CrossEncoder
-    return CrossEncoder(RERANKER, device="cpu", max_length=512)
-
-
 def keyword_query(q: str) -> str:
     """Natural-language question -> 'w1 or w2 ...' for websearch_to_tsquery (which ANDs by default)."""
     words = [w for w in re.findall(r"[\wåäöéü-]+", q.lower()) if len(w) > 2 and w not in STOPWORDS]
@@ -55,16 +49,17 @@ def keyword_query(q: str) -> str:
 
 
 def search(query: str, k: int = TOP_K) -> list[Hit]:
-    vec = embed([query], batch_size=1)[0]
+    vec = embed_query(query)
     rows = _sb().rpc("hybrid_search", {
         "query_text": keyword_query(query), "query_embedding": vec, "match_count": CANDIDATES,
     }).execute().data or []
     if not rows:
         return []
-    scores = _reranker().predict([(query, r["text"]) for r in rows], batch_size=8)
+    scores = rerank(query, [r["text"] for r in rows])
+    min_score = MIN_SCORE_CF if use_cf() else MIN_SCORE
     hits, per_url = [], Counter()
     for score, r in sorted(zip(scores, rows), key=lambda x: -x[0]):
-        if score < MIN_SCORE or per_url[r["url"]] >= MAX_PER_URL:
+        if score < min_score or per_url[r["url"]] >= MAX_PER_URL:
             continue
         per_url[r["url"]] += 1
         hits.append(Hit(url=r["url"], title=r.get("title") or r["url"],
