@@ -1,0 +1,87 @@
+{
+  "run_id": "20261207-0046-kaggle",
+  "date": "2026-12-07 00:46",
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "models": {
+    "bge-m3": {
+      "id": "BAAI/bge-m3",
+      "q_prefix": "",
+      "d_prefix": ""
+    }
+  },
+  "configs": [
+    {
+      "name": "prod struct-500-15%",
+      "chunker": "structure",
+      "max_tokens": 500,
+      "overlap": 0.15,
+      "breadcrumb": true
+    },
+    {
+      "name": "struct-250-15%",
+      "chunker": "structure",
+      "max_tokens": 250,
+      "overlap": 0.15,
+      "breadcrumb": true
+    },
+    {
+      "name": "struct-800-15%",
+      "chunker": "structure",
+      "max_tokens": 800,
+      "overlap": 0.15,
+      "breadcrumb": true
+    },
+    {
+      "name": "struct-500-0%",
+      "chunker": "structure",
+      "max_tokens": 500,
+      "overlap": 0.0,
+      "breadcrumb": true
+    },
+    {
+      "name": "struct-500-30%",
+      "chunker": "structure",
+      "max_tokens": 500,
+      "overlap": 0.3,
+      "breadcrumb": true
+    },
+    {
+      "name": "struct-500-15% no-crumb",
+      "chunker": "structure",
+      "max_tokens": 500,
+      "overlap": 0.15,
+      "breadcrumb": false
+    },
+    {
+      "name": "struct-500-15% no-merge",
+      "chunker": "structure",
+      "max_tokens": 500,
+      "overlap": 0.15,
+      "breadcrumb": true,
+      "merge": false
+    },
+    {
+      "name": "fixed-500-15%",
+      "chunker": "fixed",
+      "max_tokens": 500,
+      "overlap": 0.15,
+      "breadcrumb": false
+    },
+    {
+      "name": "fixed-500-15% +title",
+      "chunker": "fixed",
+      "max_tokens": 500,
+      "overlap": 0.15,
+      "breadcrumb": true
+    }
+  ],
+  "top_k": 10,
+  "chunk_pool": 100,
+  "pages": 1499,
+  "pages_with_markdown": 1499,
+  "pages_with_headings": 1289,
+  "questions": 46,
+  "eval_sha": "fc402577",
+  "notes": ""
+}
