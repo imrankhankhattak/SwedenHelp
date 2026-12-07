@@ -4,9 +4,9 @@ from __future__ import annotations
 import re
 from collections import Counter
 from dataclasses import dataclass
-from functools import lru_cache
 
 from ingest.config import SITE_NAMES
+from . import db
 from .models import embed_query, rerank, use_cf
 
 CANDIDATES = 20   # from hybrid_search
@@ -36,12 +36,6 @@ class Hit:
     score: float
 
 
-@lru_cache(maxsize=1)
-def _sb():
-    from ingest.db import DB
-    return DB().sb
-
-
 def keyword_query(q: str) -> str:
     """Natural-language question -> 'w1 or w2 ...' for websearch_to_tsquery (which ANDs by default)."""
     words = [w for w in re.findall(r"[\wåäöéü-]+", q.lower()) if len(w) > 2 and w not in STOPWORDS]
@@ -50,9 +44,7 @@ def keyword_query(q: str) -> str:
 
 def search(query: str, k: int = TOP_K) -> list[Hit]:
     vec = embed_query(query)
-    rows = _sb().rpc("hybrid_search", {
-        "query_text": keyword_query(query), "query_embedding": vec, "match_count": CANDIDATES,
-    }).execute().data or []
+    rows = db.hybrid_search(keyword_query(query), vec, CANDIDATES)
     if not rows:
         return []
     scores = rerank(query, [r["text"] for r in rows])

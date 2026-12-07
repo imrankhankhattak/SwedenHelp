@@ -1,0 +1,32 @@
+# Local stack: app + Postgres/pgvector.  Usage:
+#   docker compose up -d db          # start DB (schema applied on first boot)
+#   ./scripts/seed_local.sh          # copy pages+chunks from Supabase (one-off)
+#   docker compose up --build app    # http://localhost:7860
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres        # local-only dev password
+      POSTGRES_DB: swedenhelp
+    ports: ["5432:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/initdb/00-roles.sql:/docker-entrypoint-initdb.d/00-roles.sql:ro
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d swedenhelp"]
+      interval: 5s
+      retries: 10
+
+  app:
+    build: .
+    env_file: .env                      # API keys (Groq, Gemini, Cloudflare)
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/swedenhelp
+    ports: ["7860:7860"]
+    depends_on:
+      db: {condition: service_healthy}
+
+volumes:
+  pgdata:
