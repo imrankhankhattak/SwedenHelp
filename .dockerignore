@@ -1,0 +1,12 @@
+.env
+.venv/
+.git/
+**/__pycache__/
+.pytest_cache/
+.DS_Store
+.claude/
+docs/
+tests/
+eval/results/
+data/
+experiments/
