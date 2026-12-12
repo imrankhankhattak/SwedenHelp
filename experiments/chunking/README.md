@@ -121,3 +121,8 @@ Hybrid is worse than dense for every config. The best hybrid row is fixed+title 
 - Kaggle Tesla T4, all 9 configs × dense/hybrid, eval `fc402577` (46 questions). Pages had markdown from the local fetch (1,499/1,499, 1,289 with headings).
 - Headline: prod **0.517** MRR@10 (dense), **0.417** (hybrid). Best: `fixed-500-15% +title` dense at **0.634** (+0.117, CI +0.04 … +0.20).
 - Conclusions: keep the title in the chunk text. Larger, page-context-rich chunks beat small heading sections. Hybrid hurts before reranking. Hard (colloquial) questions need query-side work. See Results and Discussion above.
+
+### 2026-12-12: run `20261212-0915-colab` (Colab check, same setup)
+- Colab Tesla T4, same 9 configs × dense/hybrid, same eval `fc402577`. Its purpose was to check that Colab gives the same numbers as Kaggle.
+- 32,200 chunks were embedded fresh on Colab. Only `prod struct-500-15%` came from the cache. Embedding took about 8 minutes in total.
+- All 36 metric values and all 828 top-1 pages are **identical** to `20261207-0046-kaggle`. The runs are reproducible across platforms, so Colab and Kaggle runs can be compared directly. No findings changed.

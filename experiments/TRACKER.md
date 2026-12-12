@@ -5,7 +5,7 @@ The single place to see what has been tried, what's next, and what still needs a
 ## Status board
 | ID | Experiment | Folder | Status | Runs | Headline result | Decision |
 |---|---|---|---|---|---|---|
-| E1 | Chunking params vs retrieval (9 configs, dense + hybrid, bge-m3) | [chunking/](chunking/) | ✅ done 2026-12-07 | `20261207-0046-kaggle` | Best: fixed-500 +title dense, MRR@10 **0.634** vs prod 0.517 | Don't change prod yet; confirm with the reranker first (E3) |
+| E1 | Chunking params vs retrieval (9 configs, dense + hybrid, bge-m3) | [chunking/](chunking/) | ✅ done 2026-12-07 | `20261207-0046-kaggle`, `20261212-0915-colab` (Colab rerun: identical) | Best: fixed-500 +title dense, MRR@10 **0.634** vs prod 0.517 | Don't change prod yet; confirm with the reranker first (E3) |
 | E2 | Fixed-window size sweep + structure chunks merged to ~500 tokens | chunking/ | 📋 planned | | | |
 | E3 | Add reranker (`bge-reranker-v2-m3`, top 50) and re-check hybrid vs dense | chunking/ | 📋 planned | | | |
 | E4 | Query-side fixes for hard questions: glossary, LLM rewrite, HyDE | new folder `query-rewrite/` | 📋 planned | | | |
@@ -31,6 +31,7 @@ Conclusions that would change production. They stay here until they've been appl
 - **Different `eval_sha` values can't be compared.** Changing `eval_en.jsonl` starts a new baseline: re-run the prod config first.
 - **Embedding locally overheats the laptop.** About 18 min per config on Apple's GPU (`mps`). Run on Colab (T4) instead.
 
+- **Colab and Kaggle give identical results.** `20261212-0915-colab` re-ran E1 and every metric and top-1 page matched, so runs from either platform can be compared directly.
 - **Kaggle GPU queue stalls (Dec 2026).** T4/P100 runs sat in "Queued" for hours; it's a known Kaggle-side issue. Colab is now the default; the notebook supports both (and local).
 
 ## Assets
