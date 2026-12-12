@@ -29,21 +29,23 @@ Conclusions that would change production. They stay here until they've been appl
 - **This BM25 is not production's Postgres FTS.** Hybrid numbers are close to production's, not identical.
 - **46 questions is a small set.** A difference under about 0.05 MRR is noise. Use the paired bootstrap, not eyeballing.
 - **Different `eval_sha` values can't be compared.** Changing `eval_en.jsonl` starts a new baseline: re-run the prod config first.
-- **Embedding locally overheats the laptop.** About 18 min per config on Apple's GPU (`mps`). Run on Kaggle (T4) instead.
+- **Embedding locally overheats the laptop.** About 18 min per config on Apple's GPU (`mps`). Run on Colab (T4) instead.
+
+- **Kaggle GPU queue stalls (Dec 2026).** T4/P100 runs sat in "Queued" for hours; it's a known Kaggle-side issue. Colab is now the default; the notebook supports both (and local).
 
 ## Assets
 | What | Where | Notes |
 |---|---|---|
 | English pages (plain text) | `data/pages_en.jsonl` | `python -m scripts.export_pages` |
 | Fetched markdown | `data/pages_md.jsonl` | Created by notebook section 0. Lets later runs skip the ~11 min fetch |
-| bge-m3 embedding cache | `data/emb_cache/bge-m3.pkl` | Upload it to Kaggle to skip configs already embedded |
-| Kaggle upload bundle | `~/Desktop/kaggle-upload/` + your private Kaggle dataset | Refresh it after re-exporting pages |
+| bge-m3 embedding cache | `data/emb_cache/bge-m3.pkl` | Upload it to Drive `MyDrive/swedenhelp/` (or Kaggle) to skip configs already embedded |
+| Upload bundle | `~/Desktop/kaggle-upload/` → Drive `MyDrive/swedenhelp/` (Colab) or a private Kaggle dataset | Refresh it after re-exporting pages |
 | Eval set | `chunking/eval_en.jsonl` (eval `fc402577`) | `python -m scripts.build_eval` |
 
 ## Checklist for every run
 1. Add or update the row on the status board (status 🏃).
 2. Set `NOTES` in the notebook's last cell to say what changed.
-3. Run on Kaggle, then copy `results/<RUN_ID>/` into the experiment's `results/` and add its rows to `results/runs.csv` (don't overwrite earlier rows).
+3. Run on Colab (or Kaggle), then copy `results/<RUN_ID>/` (on Colab it's in Drive `MyDrive/swedenhelp/results/`) into the experiment's `results/` and add its rows to `results/runs.csv` (don't overwrite earlier rows).
 4. `python experiments/chunking/compare.py --across "MRR@10" --mode dense` to compare with earlier runs.
 5. Check whether the differences are real with the paired bootstrap before you conclude anything.
 6. Write a dated entry in the experiment README's "Run log", and update Results/Discussion if the picture changed.

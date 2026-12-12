@@ -7,7 +7,7 @@
 ## Files
 | File | What it is |
 |---|---|
-| `chunking_experiments.ipynb` | The experiment. It runs on Kaggle (T4 GPU) or locally with `run_local.py`. |
+| `chunking_experiments.ipynb` | The experiment. It runs on Colab or Kaggle (T4 GPU), or locally with `run_local.py`. |
 | `eval_en.jsonl` | Eval set: 46 questions with their relevant page URLs. Built by `scripts/build_eval.py`. |
 | `run_local.py` | Runs the notebook's code cells locally, with no Jupyter needed. |
 | `compare.py` | Prints one run, or one metric across all runs. |
