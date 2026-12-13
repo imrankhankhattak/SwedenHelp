@@ -104,7 +104,7 @@ Hybrid is worse than dense for every config. The best hybrid row is fixed+title 
    The motivating example still fails. Chunking can't close a vocabulary gap. That needs the query side changed: an LLM query rewrite, HyDE (embedding a drafted answer instead of the question), or a small glossary (job seeker → look for work, PR → permanent residence permit, …).
 
 ## Next experiments
-- [ ] Sweep fixed-window+title sizes (300 / 500 / 800). Also try a structure chunker that merges across H2s up to about 500 tokens, so it keeps headings without tiny chunks.
+- [x] Sweep fixed-window+title sizes (300 / 500 / 800). Also try a structure chunker that merges across H2s up to about 500 tokens, so it keeps headings without tiny chunks. → E2, run `20261213-1523-colab`: size doesn't matter (300–1000 all within noise); merge-across-H2s matches fixed-500 +title.
 - [ ] Add the reranker stage (`bge-reranker-v2-m3` over the top 50 chunks) so the numbers match production end to end. Re-check hybrid vs dense after reranking.
 - [ ] Rewrite the query for hard questions (glossary first, then an LLM rewrite) and measure on the same eval set.
 - [ ] Grow the eval set to about 100 questions to roughly halve the confidence intervals. Add ones taken from real user logs. A new set gets a new `eval_sha`, so it isn't compared with this run.
@@ -126,3 +126,10 @@ Hybrid is worse than dense for every config. The best hybrid row is fixed+title 
 - Colab Tesla T4, same 9 configs × dense/hybrid, same eval `fc402577`. Its purpose was to check that Colab gives the same numbers as Kaggle.
 - 32,200 chunks were embedded fresh on Colab. Only `prod struct-500-15%` came from the cache. Embedding took about 8 minutes in total.
 - All 36 metric values and all 828 top-1 pages are **identical** to `20261207-0046-kaggle`. The runs are reproducible across platforms, so Colab and Kaggle runs can be compared directly. No findings changed.
+
+### 2026-12-13: run `20261213-1523-colab` (E2: size sweep + merge across H2s)
+- Colab Tesla T4, eval `fc402577`. 9 configs: the E1 anchors (prod, fixed-500 +title; they reproduce E1 exactly: 0.517 / 0.634), fixed+title at 300/400/650/800/1000, and a new `merge="page"` structure chunker that merges sections across H2s up to `max_tokens` (sub-headings kept inline in bold, breadcrumb `Site > Title`).
+- Dense MRR@10: fixed+title 300 **0.599**, 400 **0.616**, 500 **0.634**, 650 **0.607**, 800 **0.634**, 1000 **0.593**; merge-page 500 **0.622**, 800 **0.628**. Hard-question hit@5 is best for merge-page (0.62 vs 0.52 for fixed-500).
+- Paired bootstrap (dense, 10k resamples) vs fixed-500 +title: every other size and both merge-page configs are within noise (Δ −0.042 … 0.000, all CIs cross 0). vs prod: merge-page-500 **+0.105** (CI +0.035 … +0.181, 16/6), merge-page-800 **+0.111** (CI +0.033 … +0.192), fixed-500 +title +0.117 (CI +0.037 … +0.200).
+- Hybrid still loses to dense in every config.
+- Conclusions: (1) chunk size between 300 and 1000 tokens doesn't matter here; the E1 "250 < 500 < 800" trend was about the *tiny* heading sections, not size. (2) The problem with prod was too many tiny sections (avg 214 tokens), not headings: merging across H2s recovers the whole gain while keeping the heading-aware chunker. (3) Recommended prod change: `merge="page"` at 500 tokens — the smallest code change to `ingest/chunk.py` (drop the same-H2 condition on merging), ~5.6k chunks vs 9.7k. Still confirm after reranking (E3).
