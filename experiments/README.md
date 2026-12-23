@@ -7,6 +7,7 @@ Each folder is one experiment. It holds its own write-up (`README.md`), the code
 | Folder | Question | Status |
 |---|---|---|
 | [chunking/](chunking/) | Which chunking settings give the best retrieval for SwedenHelp's English pages? | run 1 done (best MRR 0.634 vs prod 0.517) |
+| [spelling/](spelling/) | Does fixing spelling and searching again help misspelled questions? | done (14 → 17 of 20) |
 
 ## Conventions
 - **Results are append-only.** Each run writes `results/<RUN_ID>/` and appends its rows to `results/runs.csv`. Never edit old rows. If the eval set changes, its `eval_sha` changes, and scores with different `eval_sha` values are not comparable.

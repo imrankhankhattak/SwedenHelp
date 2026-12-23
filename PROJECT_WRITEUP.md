@@ -70,6 +70,7 @@ Corpus by site:
  │  → hybrid_search (20 candidates) ─► Supabase                                               │
  │  → rerank ──────────────────► Cloudflare Workers AI  @cf/baai/bge-reranker-base            │
  │  → filter (score ≥ cut-off, ≤3 chunks/URL, top 6)                                          │
+ │  → top score < 0.5? fix spelling (Groq gpt-oss-20b), search again, keep the better result     │
  │  → prompt with numbered SOURCES → Groq gpt-oss-120b (stream) ─ fallback → Gemini Flash      │
  │  → normalise citations → append cited-source list with dates → Gradio UI                   │
  └────────────────────────────────────────────────────────────────────────────────────────────┘
@@ -102,7 +103,23 @@ Corpus by site:
 - Post-processing: gpt-oss's `【1†L1-L4】` citation style is normalised to `[1]`; only **actually cited** sources are listed, de-duplicated by URL, with the page's last-updated date.
 - The last 6 chat messages (≈ 3 exchanges) are kept for follow-up questions.
 
-### 3.4 Deployment
+### 3.4 Spelling correction (`rag/spelling.py`)
+
+If the best reranker score is below 0.5, `gpt-oss-20b` on Groq is asked to fix the spelling, and the search runs again with the corrected question. The new results are used only if their top score is higher. The app then shows "Showing results for: ..." above the answer. A correction that differs too much from the original (similarity below 0.7) is ignored, so the model can't reword or answer the question. If the call fails, the user gets the original results. See ADR-9.
+
+### 3.5 Failure handling
+
+| Failure | What happens |
+|---|---|
+| A sitemap is down, empty or not a sitemap | No pages from that site are retired in that run. Before, every page on the site would have been marked as removed and its chunks deleted |
+| A removed page comes back unchanged | It is embedded again. Before, it became active with no chunks, so search could not find it |
+| A save is interrupted | The content hash and ETag are written last, so the next run redoes the page |
+| Cloudflare or Supabase is down | The user is asked to try again in a minute |
+| Both LLM providers fail, or an answer stops partway | Same message, or the partial answer with a note that it was interrupted |
+
+The three ingestion problems were found by reading the code. A check of the live database found no active pages without chunks. `tests/test_failures.py` covers these cases.
+
+### 3.6 Deployment
 
 | Component | Service | Cost |
 |---|---|---|
@@ -166,6 +183,24 @@ Corpus by site:
 ### ADR-8: Same code path for local and hosted
 - One `rag/models.py` abstraction chooses Cloudflare or local models from environment variables. Local development and ingestion keep full-quality models; the hosted app is torch-free. Tests (13) pass in both modes.
 
+### ADR-9: Fix spelling only when results look weak
+- **Problem:** the reranker is sensitive to typos. "How do I get a personal number?" had a top score of 0.95, but "How do I get a persnal numbr?" scored 0.003 and returned nothing.
+- **Rejected: a lower cut-off.** The best match for that misspelled question was a page about criminal record extracts, so a lower cut-off would only let wrong pages through.
+- **Rejected: correcting every question.** It adds an LLM call to questions that already work.
+- **Chosen:** correct and retry when the top score is below 0.5.
+- **Result** on 20 misspelled eval questions and the 46 clean ones (`experiments/spelling/`, run `20261223-2043`):
+
+| | Before | After |
+|---|---|---|
+| Misspelled questions with the right page in the top 6 (of 20) | 14 | 17 |
+| Misspelled questions with no results at all | 2 | 0 |
+| Clean questions with the right page in the top 6 (of 46) | 31 | 31 |
+
+- With correct spelling, 18 of the 20 questions find the right page, so 17 is close to the most this step can reach.
+- **Cost:** the check also ran on 14 of the 46 clean questions, because everyday wording scores low too. It changed none of them. A call took 0.32 s (median) and 0.54 s at most, plus a second search when something is corrected.
+- **Limit:** Groq's free tier allows 10 requests a minute and 100 a day for `gpt-oss-20b`. Above that, questions are searched as typed. A separate model is used because the first version shared the answer model's quota and hit its rate limit during testing.
+- The misspelled set is small and I wrote it by hand, so real typos may behave differently.
+
 ### Overall performance
 
 | Metric | Local models on Render-class CPU | Hosted (Cloudflare) |
@@ -188,6 +223,9 @@ Corpus by site:
 8. **Hidden dependencies hide in "query-only" code.** Swapping the embedder wasn't enough — a second local model (the reranker) still loaded in the query path; timing the end-to-end search (17 s) exposed it.
 9. **Secrets belong in the platform, not the repo.** `.env` stays git-ignored; `render.yaml` declares secret names with `sync: false` and values are entered in the dashboard.
 
+10. **A low score has more than one cause.** Typos and everyday wording both score low, so the score only decides when to check the spelling. The retry has to score higher before it is used.
+11. **Missing data is not proof of deletion.** An empty sitemap can mean the site is down, so the crawler needs a good sitemap before it removes anything.
+
 ---
 
 ## 6. Skills used
@@ -207,6 +245,7 @@ Corpus by site:
 ## 7. Known limitations & next steps
 
 - **Cold starts** on Render free tier (30–60 s after 15 min idle) — could add an uptime ping or move to a paid instance.
+- **Spelling correction** is limited to 100 checks a day on Groq's free tier, and typos that still score above 0.5 are not corrected.
 - **Coverage gaps** (e.g. tax rules for foreign students) — extend `sources.yaml` and re-ingest.
 - **Scheduled ingestion** — run `python -m ingest.run` daily (GitHub Actions / cron) so content and "last updated" dates stay fresh.
 - **"Recent changes" feed** from `page_versions` to show users what rules changed recently.

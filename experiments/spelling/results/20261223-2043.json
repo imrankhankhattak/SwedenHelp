@@ -1,0 +1,571 @@
+{
+ "spell_model": "openai/gpt-oss-20b",
+ "weak_score": 0.5,
+ "llm_times": [
+  0.19116775004658848,
+  0.3221546249696985,
+  0.16765720897819847,
+  0.39837325003463775,
+  0.32218024996109307,
+  0.10724383301567286,
+  0.30097124993335456,
+  0.5372127919690683,
+  0.49920850002672523,
+  0.23795799992512912,
+  0.16779587499331683,
+  0.31393416703213006,
+  0.36973337491508573,
+  0.312820625025779,
+  0.4648019999731332,
+  0.38741012499667704,
+  0.2332480000331998,
+  0.506709250039421
+ ],
+ "llm_failures": [],
+ "typos": [
+  {
+   "typo": "How do I get a persnal idenity numbr?",
+   "fixed": "How do I get a personal identity number?",
+   "clean": true,
+   "before": false,
+   "after": true,
+   "empty_before": true,
+   "empty_after": false,
+   "top_before": 0,
+   "top_after": 0.996008276939392
+  },
+  {
+   "typo": "how to aply for cordination numer",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.9883578419685364,
+   "top_after": 0.9883578419685364
+  },
+  {
+   "typo": "who can aply for permanant residense permitt",
+   "fixed": null,
+   "clean": false,
+   "before": false,
+   "after": false,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.9958821535110474,
+   "top_after": 0.9958821535110474
+  },
+  {
+   "typo": "who is eligable for parentel benifit",
+   "fixed": null,
+   "clean": true,
+   "before": false,
+   "after": false,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.5483711957931519,
+   "top_after": 0.5483711957931519
+  },
+  {
+   "typo": "who can recieve child alowance",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.9736947417259216,
+   "top_after": 0.9736947417259216
+  },
+  {
+   "typo": "how do i aply for aproval for F-tacks",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.9969603419303894,
+   "top_after": 0.9969603419303894
+  },
+  {
+   "typo": "if i call in sik who pay me",
+   "fixed": null,
+   "clean": true,
+   "before": false,
+   "after": false,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.9257686138153076,
+   "top_after": 0.9257686138153076
+  },
+  {
+   "typo": "requirments to becom a sweedish citizan as adult",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.960212230682373,
+   "top_after": 0.960212230682373
+  },
+  {
+   "typo": "how do i aply for an aliens pasport",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.9975844621658324,
+   "top_after": 0.9975844621658324
+  },
+  {
+   "typo": "how to renw my permanant residance permit crad",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.9752018451690674,
+   "top_after": 0.9752018451690674
+  },
+  {
+   "typo": "who can get housng alowance for familys with childern",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.9488224983215332,
+   "top_after": 0.9488224983215332
+  },
+  {
+   "typo": "requirments for residense permit for higer educaton",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.8762113451957703,
+   "top_after": 0.8762113451957703
+  },
+  {
+   "typo": "residense permit as a reseacher how aply",
+   "fixed": "residence permit as a researcher how apply",
+   "clean": true,
+   "before": false,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.4977092742919922,
+   "top_after": 0.9995678067207336
+  },
+  {
+   "typo": "how do i notfy the sweedish tax agancy i have movd to sweden",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.997730553150177,
+   "top_after": 0.997730553150177
+  },
+  {
+   "typo": "how to aply for compansation from unemploymnt insurence fund",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.9984752535820008,
+   "top_after": 0.9984752535820008
+  },
+  {
+   "typo": "do i need new work premit if i chnage employr or profesion",
+   "fixed": "do i need new work permit if i change employer or profession",
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.3377494215965271,
+   "top_after": 0.9998936653137208
+  },
+  {
+   "typo": "who is eligble for workng holliday visa for yung peple",
+   "fixed": "who is eligible for working holiday visa for young people",
+   "clean": true,
+   "before": false,
+   "after": true,
+   "empty_before": true,
+   "empty_after": false,
+   "top_before": 0,
+   "top_after": 0.9554855227470398
+  },
+  {
+   "typo": "minimun salery for sweedish work viza",
+   "fixed": null,
+   "clean": false,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.7440989017486572,
+   "top_after": 0.7440989017486572
+  },
+  {
+   "typo": "how do i renw ID crad from sweedish tax agensy",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.9941800832748412,
+   "top_after": 0.9941800832748412
+  },
+  {
+   "typo": "fuly fundd mastrs programs in sweeden",
+   "fixed": null,
+   "clean": true,
+   "before": true,
+   "after": true,
+   "empty_before": false,
+   "empty_after": false,
+   "top_before": 0.7293270230293274,
+   "top_after": 0.7293270230293274
+  }
+ ],
+ "clean": [
+  {
+   "question": "What are the requirements for a residence permit to look for work or start a business after a second-cycle degree?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How much money per month must I have in the bank to apply for a permit to look for work in Sweden?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": false
+  },
+  {
+   "question": "How do I apply for a residence permit to run my own business in Sweden?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How can I extend my residence permit as a self-employed person?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "Can I get a residence permit to look for work after completing my studies in Sweden?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "What are the requirements for a residence permit for higher education?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How do I apply for a residence permit as a researcher?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "What are the requirements to become a Swedish citizen as an adult?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "Who can apply for a permanent residence permit?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": false
+  },
+  {
+   "question": "How do I renew my permanent residence permit card?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How can an EU citizen get a certificate of permanent right of residence?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "Who is eligible for the working holiday visa for young people?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How do I apply for an alien's passport?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "Do I need a new work permit if I change employer or profession?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How do I notify the Swedish Tax Agency that I have moved to Sweden?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How do I apply for a coordination number?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How do I get a personal identity number?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How do I apply for or renew an ID card from the Swedish Tax Agency?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How do I apply for approval for F-tax?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "Who is eligible for parental benefit?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "Who can receive child allowance?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How do I apply for compensation from the unemployment insurance fund?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "Who can get housing allowance for families with children?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "Who is required to pay application and tuition fees at Swedish universities?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "How can I check online if a passport or national ID card is valid?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "Does Sweden have a job seeker visa?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": false
+  },
+  {
+   "question": "Can I get a startup visa to launch my company in Sweden?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": true
+  },
+  {
+   "question": "Is there a post-study work visa after I graduate from a Swedish university?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": true
+  },
+  {
+   "question": "How do I get PR in Sweden?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": false
+  },
+  {
+   "question": "What are the rules for naturalization in Sweden?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": true
+  },
+  {
+   "question": "How do I get a Swedish social security number?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "I'm only in Sweden for a few months, what tax ID can I get?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": true
+  },
+  {
+   "question": "Can my girlfriend join me in Sweden while I'm on a work visa?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": true
+  },
+  {
+   "question": "I want to switch jobs, is my visa still valid?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": true
+  },
+  {
+   "question": "How much paid maternity leave do I get in Sweden?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": true
+  },
+  {
+   "question": "Do I get monthly money from the government for my kids?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": true
+  },
+  {
+   "question": "Can I get dole money after losing my job?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": true
+  },
+  {
+   "question": "Where can I take free Swedish language classes as a newcomer?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": true
+  },
+  {
+   "question": "I'm 25, can I get help paying my rent?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": true
+  },
+  {
+   "question": "How do I register as a freelancer for tax?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": true
+  },
+  {
+   "question": "Can I spend a gap year in Sweden and work part time?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": true
+  },
+  {
+   "question": "Visa to live with a host family and look after their kids",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": true
+  },
+  {
+   "question": "What is the minimum salary for a Swedish work visa?",
+   "fixed": null,
+   "before": false,
+   "after": false,
+   "weak": false
+  },
+  {
+   "question": "If I call in sick, who pays me?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "Are there fully funded master's programs in Sweden?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  },
+  {
+   "question": "I need to travel urgently but have no passport, what can I do?",
+   "fixed": null,
+   "before": true,
+   "after": true,
+   "weak": false
+  }
+ ]
+}

@@ -11,6 +11,7 @@ The single place to see what has been tried, what's next, and what still needs a
 | E4 | Query-side fixes for hard questions: glossary, LLM rewrite, HyDE | new folder `query-rewrite/` | 📋 planned | | | |
 | E5 | Grow eval set to ~100 questions (+ real user queries) | chunking/ | 📋 planned | | | New `eval_sha`: old runs aren't comparable |
 | E6 | Other embedding models (e5-large, bge-small) | chunking/ | 💡 idea | | | |
+| E7 | Fix spelling and search again when the top score is < 0.5 | [spelling/](spelling/) | ✅ done 2026-12-23 | `20261223-2043` | Right page in top 6 for 20 misspelled questions: 14 → **17** (clean spelling: 18). No clean question changed | Added to the app (`rag/spelling.py`) |
 
 Status key: 💡 idea → 📋 planned → 🏃 running → ✅ done · ⛔ dropped (say why in the Notes column of the experiment's README).
 

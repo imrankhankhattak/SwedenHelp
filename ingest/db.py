@@ -54,17 +54,23 @@ class DB:
 
     @retry
     def mark_removed(self, url: str):
-        self.sb.table("chunks").delete().eq("url", url).execute()
+        # Status first: if we crash in between, the page is hidden from search and re-embedded if it returns.
         self.sb.table("pages").update({"status": "removed", "fetched_at": now()}).eq("url", url).execute()
+        self.sb.table("chunks").delete().eq("url", url).execute()
 
     @retry
     def save_changed_page(self, page: dict, text: str, chunks: list[dict]):
-        """Upsert page, record a version, and replace its chunks."""
+        """Upsert page, replace its chunks, and record a version.
+
+        The hash and HTTP validators are written last, so an interrupted save is redone on the next run.
+        """
+        validators = {k: page[k] for k in ("content_hash", "etag", "http_last_mod")}
         ts = now()
-        self.sb.table("pages").upsert({**page, "fetched_at": ts, "changed_at": ts, "status": "active"}).execute()
-        self.sb.table("page_versions").insert(
-            {"url": page["url"], "content_hash": page["content_hash"], "text": text}
-        ).execute()
+        self.sb.table("pages").upsert({**page, **dict.fromkeys(validators), "fetched_at": ts, "changed_at": ts, "status": "active"}).execute()
         self.sb.table("chunks").delete().eq("url", page["url"]).execute()
         for i in range(0, len(chunks), 50):
             self.sb.table("chunks").insert(chunks[i:i + 50]).execute()
+        self.sb.table("page_versions").insert(
+            {"url": page["url"], "content_hash": page["content_hash"], "text": text}
+        ).execute()
+        self.sb.table("pages").update(validators).eq("url", page["url"]).execute()

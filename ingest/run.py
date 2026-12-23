@@ -27,6 +27,7 @@ def ingest_domain(src: dict, crawler: Crawler, db, limit: int | None, force: boo
 
     known = {} if dry_run else db.pages_for_domain(domain)
     found: dict[str, str | None] = {}
+    failed_before = len(crawler.failed_sitemaps)
     for sm in src.get("sitemaps") or []:
         found.update(crawler.sitemap_urls(sm))
     # Sites without a sitemap are crawled by following links from seeds (+ pages we already know).
@@ -46,9 +47,11 @@ def ingest_domain(src: dict, crawler: Crawler, db, limit: int | None, force: boo
         url = queue.popleft()
         n += 1
         prev = known.get(url, {})
+        # Removed pages have no chunks left, so a returning page must be re-embedded even if unchanged.
+        refetch = force or prev.get("status") == "removed"
         res = crawler.fetch(url, domain, include, exclude,
-                            None if force else prev.get("etag"),
-                            None if force else prev.get("http_last_mod"))
+                            None if refetch else prev.get("etag"),
+                            None if refetch else prev.get("http_last_mod"))
         if res.status == 304:
             stats["unchanged"] += 1
             if not dry_run:
@@ -72,7 +75,7 @@ def ingest_domain(src: dict, crawler: Crawler, db, limit: int | None, force: boo
         if page is None:
             stats["no_content"] += 1
             continue
-        if not force and prev.get("content_hash") == page.content_hash:
+        if not refetch and prev.get("content_hash") == page.content_hash:
             stats["unchanged"] += 1
             if not dry_run:
                 db.touch(url, res.etag, res.last_modified)
@@ -102,7 +105,11 @@ def ingest_domain(src: dict, crawler: Crawler, db, limit: int | None, force: boo
         print(f"  [{n}] {'new' if not prev else 'changed'}: {page.title} ({len(chunks)} chunks)")
 
     # Pages that dropped out of the sitemap are retired (full runs only).
-    if not limit and not dry_run and not follow:
+    # If any sitemap failed, `found` is incomplete and a missing URL proves nothing.
+    sitemaps_ok = bool(found) and len(crawler.failed_sitemaps) == failed_before
+    if not sitemaps_ok and not follow:
+        print("  ! sitemap incomplete: not retiring any pages this run")
+    if not limit and not dry_run and not follow and sitemaps_ok:
         for url, row in known.items():
             if url not in found and row.get("status") == "active":
                 db.mark_removed(url)

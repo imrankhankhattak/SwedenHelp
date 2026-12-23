@@ -53,6 +53,7 @@ class Crawler:
                                    follow_redirects=True)
         self._robots: dict[str, RobotFileParser] = {}
         self._last_request = 0.0
+        self.failed_sitemaps: list[str] = []
 
     def close(self):
         self.client.close()
@@ -84,13 +85,18 @@ class Crawler:
         """Return {url: lastmod} from a sitemap or sitemap index (recursive)."""
         r = self._get(sitemap)
         if r is None or r.status_code != 200:
-            print(f"  ! sitemap unavailable: {sitemap} ({r.status_code if r else 'error'})")
+            print(f"  ! sitemap unavailable: {sitemap} ({r.status_code if r is not None else 'error'})")
+            self.failed_sitemaps.append(sitemap)
             return {}
         body = r.content
         if body[:2] == b"\x1f\x8b":  # .xml.gz sitemaps
             body = gzip.decompress(body)
         soup = BeautifulSoup(body, "xml")
         out: dict[str, str | None] = {}
+        if not soup.find(["sitemapindex", "urlset"]):  # e.g. a maintenance page served with 200
+            print(f"  ! not a sitemap: {sitemap}")
+            self.failed_sitemaps.append(sitemap)
+            return {}
         if soup.find("sitemapindex") and depth < 3:
             for loc in soup.select("sitemap > loc"):
                 out.update(self.sitemap_urls(loc.get_text(strip=True), depth + 1))
